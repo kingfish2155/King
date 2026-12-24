@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: king-jobs-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --ignore-scripts --no-audit --no-fund
+    startCommand: HOST=0.0.0.0 npm start
+    healthCheckPath: /health
+    envVars:
+      - key: USAJOBS_API_KEY
+        sync: false
+      - key: USAJOBS_USER_AGENT
+        sync: false

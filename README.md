@@ -26,6 +26,25 @@ and `HOST` if needed.
 `GET /health` checks that the service is running; `GET /api/jobs?keyword=...&location=...`
 searches USAJOBS.
 
+## Deploy the backend to Render
+
+Connect this repository to Render and deploy the `render.yaml` Blueprint.
+During setup, enter `USAJOBS_API_KEY` and `USAJOBS_USER_AGENT` as Render
+environment variables. Do not put either value in source code or commit it.
+After deployment, set the GitHub Actions repository variable
+`JOBS_API_BASE_URL` to the backend's HTTPS URL.
+
+## Build checks and Play Store preparation
+
+GitHub Actions runs backend tests and builds the Android debug app on pushes
+and pull requests. The app's privacy policy is in `privacy-policy.md`; publish
+it at a stable public URL before submitting the Play Store listing.
+
+A production Play Store release additionally requires a signed Android App
+Bundle, Play Console listing assets and disclosures, and a Play Console
+service account. Those credentials must be configured in GitHub/Play Console;
+they are not stored in this repository.
+
 ## Run the Android app
 
 Open the `android` directory in Android Studio and run the `app` configuration

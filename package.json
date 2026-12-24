@@ -1,0 +1,12 @@
+{
+  "name": "king-jobs-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node --test backend/server.test.js"
+  }
+}
